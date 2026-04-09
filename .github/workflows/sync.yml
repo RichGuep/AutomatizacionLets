@@ -1,0 +1,19 @@
+name: Sync SQL to Sheets
+on:
+  schedule:
+    - cron: '0 * * * *' # Corre cada hora
+  workflow_dispatch: # Botón para correrlo manual
+
+jobs:
+  run_script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - run: pip install -r requirements.txt
+      - name: Run sync
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }} # Aquí GitHub saca tu clave oculta
+        run: python main.py
